@@ -1,0 +1,132 @@
+/* ==========================================================================
+   TOKENS DE COLOR Y ESTILOS GLOBALES - ÓRBITA / PARCHEAPP
+   Basado en: Arquitectura Cromática Espectral (WCAG 2.1 AAA/AA)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. ESCALA: DEEP NAVY (--navy-[200..950])
+     ------------------------------------------------------------------------ */
+  --navy-950: #05090f;        /* Canvas Lowest / Fondo global OLED */
+  --navy-900: #0d1320;        /* Surface Base / Contenedores */
+  --navy-800: #161b29;        /* Surface High / Tarjetas y modales */
+  --navy-700: #22293d;        /* Divisores y rim / Bisel de tarjetas */
+  --navy-500: #3d4868;        /* Placeholder UI / Textos atenuados */
+  --navy-200: #95a5ce;        /* Icon Inactive / Glifos pasivos */
+
+  /* ------------------------------------------------------------------------
+     2. ESCALA: ELECTRIC MAGENTA (--magenta-[100..900])
+     ------------------------------------------------------------------------ */
+  --magenta-900: #4d0524;       /* Ambient Glow / Sombras y auras */
+  --magenta-700: #9e0b4c;       /* Hover Secundario / Estados pressed */
+  --magenta-500: #f42582;       /* STAR TOKEN / Botón primario / Pines */
+  --magenta-400: #ff4d9b;       /* Hover Primario / Puntos de brillo */
+  --magenta-100: #ffe0ed;       /* Badge Highlight / Contenedores ultra soft */
+
+  /* ------------------------------------------------------------------------
+     3. ESCALA: WARM AMBER (--amber-[100..900])
+     ------------------------------------------------------------------------ */
+  --amber-900: #451a03;         /* Glow Temperatura / Subcapa térmica */
+  --amber-700: #845309;         /* Alerta Aforos / Capacidad > 85% */
+  --amber-500: #f59e0b;         /* HOTSPOT TOKEN / Estrellas / Rating 4.9+ */
+  --amber-300: #fcd34d;         /* Acento VIP / Pase preferencial */
+  --amber-100: #fef3c7;         /* Chips de Estado / Confirmaciones */
+
+  /* ------------------------------------------------------------------------
+     4. TOKENS SEMÁNTICOS: BACKGROUND & SURFACE
+     ------------------------------------------------------------------------ */
+  --surface-canvas: #080e1b;                       /* L0 Base */
+  --surface-base: var(--navy-900);                 /* L1 Layout */
+  --surface-card: var(--navy-800);                 /* L2 Cards */
+  --glass-blur-nocturno: rgba(13, 19, 32, 0.72);   /* L3 Glass */
+  --border-subtle: var(--navy-700);
+
+  /* ------------------------------------------------------------------------
+     5. TOKENS SEMÁNTICOS: INTERACTIVE & BRAND STATES
+     ------------------------------------------------------------------------ */
+  --interactive-primary: var(--magenta-500);       /* CTA por defecto */
+  --interactive-hover: var(--magenta-400);         /* Hover magenta claro */
+  --interactive-active: var(--magenta-700);        /* Presionado y foco */
+  --interactive-disabled: rgba(149, 165, 206, 0.4); /* Opacidad al 40% */
+
+  /* ------------------------------------------------------------------------
+     6. TOKENS SEMÁNTICOS: FEEDBACK & DATA STATUSES
+     ------------------------------------------------------------------------ */
+  --status-success-radar: #00dbe9;                 /* Nequi validado / Verificación */
+  --status-warning-capacity: var(--amber-500);     /* Alerta aforo 90%+ */
+  --status-error-denied: #ffb4ab;                  /* Cover agotado / Rechazo */
+
+  /* ------------------------------------------------------------------------
+     7. TOKENS SEMÁNTICOS: TEXT & HIERARCHY
+     ------------------------------------------------------------------------ */
+  --text-primary: #dde2f5;                         /* 100% Lum - Títulos H1-H3 */
+  --text-secondary: #a3acc5;                       /* Párrafos y metadata */
+  --text-muted: #6b7490;                           /* Timestamps y pies de página */
+
+  /* ------------------------------------------------------------------------
+     8. TIPOGRAFÍA, BORDES Y CONTENEDOR
+     ------------------------------------------------------------------------ */
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --container-max: 1200px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+}
+
+/* ==========================================================================
+   RESET Y BASE (dentro de @layer base para no pisar utilidades de Tailwind)
+   ========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ul {
+    list-style: none;
+  }
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.glass-panel {
+  background: var(--glass-blur-nocturno);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Órbita (Parcheapp) — Landing Page</title>
+  <link rel="icon" href="img/Icon-CaraOrbitito.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind por CDN (sin instalar nada) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Variables globales y hojas por sección -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/quienes-somos.css" />
+  <link rel="stylesheet" href="css/que-ofrecemos.css" />
+  <link rel="stylesheet" href="css/que-ofrecemos-parte-dos.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+</head>
+<body class="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)] antialiased">
+  <!-- =====================================================================
+       SECCIÓN: HEADER
+       Rama: feat/header | CSS: css/header.css
+       ===================================================================== -->
+  <header id="top" class="site-header"></header>
+
+  <main>
+    <!-- ===================================================================
+         SECCIÓN 1: HERO
+         Rama: feat/hero | CSS: css/hero.css
+         =================================================================== -->
+    <section id="hero" class="hero"></section>
+
+     <!-- ===================================================================
+         SECCIÓN 3: QUÉ OFRECEMOS (PARTE 1)
+         Rama: feat/que-ofrecemos | CSS: css/que-ofrecemos.css
+         =================================================================== -->
+    <section id="que-ofrecemos" class="que-ofrecemos"></section>
+
+    <!-- ===================================================================
+         SECCIÓN 4: QUÉ OFRECEMOS (PARTE 2)
+         Rama: feat/que-ofrecemos-parte-dos | CSS: css/que-ofrecemos-parte-dos.css
+         =================================================================== -->
+    <section id="que-ofrecemos-parte-dos" class="que-ofrecemos-dos"></section>
+
+    <!-- ===================================================================
+         SECCIÓN 2: QUIÉNES SOMOS
+         Rama: feat/quienes-somos | CSS: css/quienes-somos.css
+         =================================================================== -->
+    <section id="quienes-somos" class="quienes-somos"></section>
+
+    <!-- ===================================================================
+         SECCIÓN 5: DESCARGAS / QR
+         Rama: feat/descargas | CSS: (utilidades Tailwind o CSS propio)
+         =================================================================== -->
+    <section id="descargas" class="descargas"></section>
+  </main>
+
+  <!-- =====================================================================
+       SECCIÓN: FOOTER
+       Rama: feat/footer | CSS: css/footer.css
+       ===================================================================== -->
+  <footer id="footer" class="site-footer"></footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
