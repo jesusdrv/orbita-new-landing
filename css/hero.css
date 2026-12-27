@@ -1,0 +1,208 @@
+/* Descomenta la línea de abajo si compilas hero.css aparte con Tailwind v4 */
+/* @reference "../src/input.css"; */
+
+.hero {
+  @apply relative mt-[15px];
+  background: radial-gradient(
+    ellipse 65% 65% at 50% 10%,
+    rgba(244, 37, 130, 0.28) 0%,
+    rgba(130, 30, 95, 0.14) 38%,
+    rgba(9, 13, 24, 0) 75%
+  );
+}
+
+.hero__container {
+  @apply grid grid-cols-[1fr_1.05fr] items-center gap-14;
+}
+
+/* ---------- Columna izquierda ---------- */
+
+.hero__content {
+  @apply max-w-[540px];
+}
+
+.hero__title {
+  @apply mb-5 max-w-[580px] text-[2.1rem] leading-[1.12] font-extrabold text-[var(--text-primary)];
+}
+
+.hero__title-accent {
+  @apply block text-[var(--magenta-400)];
+}
+
+.hero__description {
+  @apply mb-6 text-[0.96rem] leading-[1.65] font-normal text-[var(--magenta-100)];
+}
+
+.hero__subtitle {
+  @apply mb-6 text-[0.96rem] leading-[1.65] font-normal text-[var(--magenta-100)];
+}
+
+.hero__btn-play {
+  @apply mt-6 inline-flex items-center gap-3 rounded-xl border border-white/12 bg-[rgba(25,33,52,0.85)] px-[1.45rem] py-3 text-[var(--text-primary)] backdrop-blur-[8px] transition;
+}
+
+.hero__btn-play:hover {
+  @apply -translate-y-0.5 border-[var(--magenta-400)] bg-[var(--navy-700)];
+}
+
+.hero__btn-play:active {
+  @apply border-[var(--interactive-active)] bg-[var(--magenta-900)];
+}
+
+.hero__btn-text {
+  @apply flex flex-col leading-[1.15];
+}
+
+.hero__btn-text small {
+  @apply text-[0.65rem] tracking-[0.04em] text-[var(--text-secondary)];
+}
+
+/* ---------- Columna derecha ---------- */
+
+.hero__visual {
+  @apply relative pt-10 pr-6 pb-11 pl-9;
+}
+
+.hero__card-main {
+  @apply overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-base)] shadow-[0_25px_60px_rgba(5,9,15,0.75)];
+}
+
+.hero__image-wrap {
+  @apply relative box-border w-full overflow-hidden p-[0.85rem] pb-2;
+}
+
+.hero__image-wrap img {
+  @apply block aspect-[16/10] h-auto w-full rounded-xl object-cover;
+}
+
+.hero__badge-live {
+  @apply absolute top-[1.4rem] left-[1.4rem] rounded-[var(--radius-pill)] border border-[var(--border-subtle)] bg-[rgba(13,19,32,0.85)] px-[0.65rem] py-[0.2rem] text-[0.72rem] text-[var(--text-primary)];
+}
+
+.hero__bot-bar {
+  @apply flex items-center gap-3 border-t border-[var(--border-subtle)] bg-[var(--surface-card)] px-[1.15rem] py-[0.9rem];
+}
+
+.hero__bot-icon {
+  @apply grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[var(--radius-pill)] border border-[rgba(0,219,233,0.4)] bg-[rgba(0,219,233,0.14)] text-base text-[var(--status-success-radar)];
+}
+
+.hero__bot-icon svg {
+  @apply h-4 w-4;
+}
+
+.hero__bot-text {
+  @apply text-left;
+}
+
+.hero__bot-text strong {
+  @apply block text-[0.78rem] text-[var(--text-primary)];
+}
+
+.hero__bot-text p {
+  @apply mt-[0.1rem] text-[0.78rem] text-[var(--magenta-100)];
+}
+
+/* ---------- Tarjetas flotantes ---------- */
+
+.hero__float-card {
+  @apply absolute h-auto w-[245px] rounded-[14px] px-[0.95rem] py-[0.8rem] text-left shadow-[0_18px_40px_rgba(5,9,15,0.65)];
+}
+
+.hero__float-card--top {
+  @apply top-0 left-6;
+}
+
+.hero__float-card--bottom {
+  @apply right-1 -bottom-1;
+}
+
+.hero__float-row {
+  @apply mb-[0.4rem] flex w-full items-center justify-between gap-2;
+}
+
+.hero__tag {
+  @apply inline-flex items-center rounded-full px-[0.65rem] py-[0.22rem] text-[0.66rem] leading-none font-semibold;
+}
+
+.hero__tag--pink {
+  @apply bg-[rgba(244,114,182,0.14)] text-[var(--magenta-100)];
+}
+
+.hero__tag--teal {
+  @apply mb-[0.45rem] bg-[rgba(0,219,233,0.14)] text-[var(--status-success-radar)];
+}
+
+.hero__rating {
+  @apply ml-auto inline-flex items-center gap-[0.3rem] text-[0.72rem] font-semibold text-[var(--amber-500)];
+}
+
+.hero__rating svg {
+  @apply h-[13px] w-[13px] fill-none stroke-current;
+}
+
+.hero__float-title {
+  @apply m-0 text-[0.95rem] leading-[1.25] font-semibold text-[var(--text-primary)];
+}
+
+.hero__float-sub {
+  @apply mt-[0.35rem] inline-flex items-center gap-[0.3rem] text-[0.8rem] text-[var(--magenta-100)];
+}
+
+.hero__float-sub svg {
+  @apply h-[13px] w-[13px] shrink-0;
+}
+
+.hero__float-sub img {
+  @apply h-[50px] w-[50px] shrink-0 object-contain;
+}
+
+.hero__float-promo-row {
+  @apply mt-2 flex items-center justify-between gap-2;
+}
+
+.hero__float-promo {
+  @apply m-0 text-[0.72rem] font-semibold text-[var(--magenta-100)] opacity-85;
+}
+
+.hero__float-promo-icon {
+  @apply h-[14px] w-[14px] shrink-0 text-[var(--magenta-100)] opacity-85;
+}
+
+/* ==========================================================================
+   RESPONSIVE (TABLET Y MÓVIL)
+   ========================================================================== */
+
+/* Tablet: pantallas de 960px o menos */
+@media (max-width: 960px) {
+  .hero {
+    @apply min-h-0 py-16;
+  }
+
+  .hero__container {
+    @apply grid-cols-1 gap-10 text-center;
+  }
+
+  .hero__content {
+    @apply mx-auto max-w-[620px];
+  }
+
+  .hero__visual {
+    @apply mx-auto w-full max-w-[620px] px-3 pt-7 pb-9;
+  }
+}
+
+/* Móvil: pantallas de 600px o menos */
+@media (max-width: 600px) {
+  .hero {
+    @apply py-12;
+  }
+
+  .hero__visual {
+    @apply grid grid-cols-1 gap-[0.85rem] p-0;
+  }
+
+  .hero__float-card {
+    @apply static inset-auto w-full;
+  }
+}
