@@ -1,4 +1,85 @@
 /* ==========================================================================
    SECCIÓN: QUIÉNES SOMOS — Órbita / Parcheapp
-   Los estilos de esta sección viven como utilidades de Tailwind en index.html.
+   Entrada de Tailwind + estilos de la sección con @apply.
+   Compilar con: npm run build:css  →  css/output.css
    ========================================================================== */
+
+@import "tailwindcss";
+@source "../index.html";
+
+.quienes-somos {
+  @apply py-10 sm:py-12 lg:py-16;
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+.quienes-somos__inner {
+  @apply grid grid-cols-1 items-center gap-10 lg:grid-cols-[41%_minmax(0,1fr)] lg:gap-7;
+}
+
+/* --------------------------------------------------------------------------
+   Columna multimedia (poster + badge + play)
+   -------------------------------------------------------------------------- */
+.quienes-somos__media {
+  @apply relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none;
+}
+
+.quienes-somos__poster {
+  @apply block aspect-[356/300] w-full rounded-2xl object-cover select-none;
+}
+
+.quienes-somos__badge {
+  @apply absolute -top-4 right-0 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d78a03] pr-4 pl-[18px] font-(family-name:--font-body) text-[10px] leading-none font-semibold whitespace-nowrap text-[#221605] sm:-top-5 sm:-right-6 lg:-top-7 lg:-right-12;
+}
+
+.quienes-somos__badge-icon {
+  @apply size-3.5 shrink-0 fill-current;
+}
+
+.quienes-somos__play {
+  @apply absolute top-1/2 left-1/2 flex size-28 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[10px] border-black bg-transparent p-0 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--amber-300) lg:size-[133px] lg:border-[14px];
+}
+
+.quienes-somos__play-icon {
+  @apply ml-2 block h-0 w-0 border-y-[18px] border-l-[30px] border-y-transparent border-l-black lg:ml-2.5 lg:border-y-[24px] lg:border-l-[42px];
+}
+
+/* --------------------------------------------------------------------------
+   Columna de contenido
+   -------------------------------------------------------------------------- */
+.quienes-somos__content {
+  @apply min-w-0;
+}
+
+.quienes-somos__title {
+  @apply mb-2.5 font-(family-name:--font-heading) text-2xl leading-tight font-bold tracking-tight text-(--text-primary) sm:text-3xl;
+}
+
+.quienes-somos__lead {
+  @apply mb-6 max-w-2xl font-(family-name:--font-body) text-sm leading-relaxed text-(--magenta-100) sm:text-base;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas (grid 2 x 2)
+   -------------------------------------------------------------------------- */
+.quienes-somos__cards {
+  @apply grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2;
+}
+
+.qs-card {
+  @apply rounded-xl bg-(--surface-card) p-4;
+}
+
+.qs-card--cultura   { @apply [&>*]:text-[#ffb1c6]; }
+.qs-card--seguridad { @apply [&>*]:text-[#00dbe9]; }
+.qs-card--comunidad { @apply [&>*]:text-[#ffb95f]; }
+.qs-card--tech      { @apply [&>*]:text-[#ff4991]; }
+
+.qs-card__title {
+  @apply mb-1 flex items-center gap-1.5 font-(family-name:--font-heading) text-base font-semibold [&>svg]:size-4 [&>svg]:shrink-0;
+}
+
+.qs-card__text {
+  @apply font-(family-name:--font-body) text-xs leading-normal text-(--magenta-100);
+}
