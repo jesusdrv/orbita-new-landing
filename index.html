@@ -19,7 +19,6 @@
   <link rel="stylesheet" href="css/quienes-somos.css" />
   <link rel="stylesheet" href="css/que-ofrecemos.css" />
   <link rel="stylesheet" href="css/que-ofrecemos-parte-dos.css" />
-  <link rel="stylesheet" href="css/descargas.css" />
   <link rel="stylesheet" href="css/footer.css" />
 </head>
 <body class="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)] antialiased">
@@ -56,29 +55,29 @@
 
     <!-- ===================================================================
          SECCIÓN 5: DESCARGAS / QR
-         Rama: feat/descargas | CSS: (utilidades Tailwind o CSS propio)
+         Rama: feat/descargas | Estilos: Tailwind CSS
          =================================================================== -->
-    <section id="descargas" class="descargas" aria-labelledby="descargas-titulo">
-      <div class="descargas-card container">
-        <div class="descargas-etiqueta">Descargas</div>
+    <section id="descargas" class="py-[clamp(4rem,8vw,7rem)] font-[var(--font-body)]" aria-labelledby="descargas-titulo">
+      <div class="relative mx-auto w-[90%] max-w-[1200px] overflow-hidden rounded-[28px] border border-[rgba(149,165,206,0.12)] bg-[var(--surface-card)] p-[clamp(2rem,5vw,4rem)] max-[640px]:rounded-[22px] max-[640px]:px-5 max-[640px]:py-8">
+        <div class="mx-auto mb-[clamp(2rem,5vw,3.5rem)] w-fit rounded-full border border-[rgba(245,158,11,0.32)] bg-[rgba(8,14,27,0.72)] px-[1.65rem] py-[0.4rem] font-[var(--font-heading)] text-[0.8rem] font-bold uppercase tracking-[0.12em] text-[var(--amber-300)] max-[640px]:mb-8">Descargas</div>
 
-        <div class="descargas-contenido">
-          <div class="descargas-qr">
-            <div class="descargas-qr-marco">
-              <img src="img/qr-descargas.png" alt="Código QR para descargar Órbita" />
+        <div class="mx-auto grid max-w-[900px] grid-cols-[minmax(220px,0.85fr)_minmax(0,1.15fr)] items-center gap-[clamp(2.5rem,8vw,7rem)] max-[640px]:grid-cols-1 max-[640px]:gap-10">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-[min(100%,260px)] rounded-[22px] bg-white p-2 shadow-[0_18px_50px_rgba(0,0,0,0.24)] max-[640px]:w-[min(72vw,240px)]">
+              <img class="w-full rounded-2xl" src="img/qr-descargas.png" alt="Código QR para descargar Órbita" />
             </div>
-            <p class="descargas-qr-instruccion">Escanéalo para descargar</p>
+            <p class="mt-5 font-[var(--font-heading)] text-[1.05rem] font-semibold text-[var(--text-primary)]">Escanéalo para descargar</p>
           </div>
 
-          <div class="descargas-informacion">
-            <h2 id="descargas-titulo">Tus próximos planes empiezan en Órbita</h2>
-            <p class="descargas-descripcion">
+          <div class="max-w-[480px] max-[640px]:text-center">
+            <h2 id="descargas-titulo" class="max-w-[14ch] text-[clamp(2rem,4vw,3.2rem)] font-bold tracking-[-0.035em] max-[640px]:max-w-none">Tus próximos planes empiezan en Órbita</h2>
+            <p class="mt-[1.1rem] text-[1.05rem] leading-[1.75] text-[var(--text-secondary)]">
               Descubre experiencias, lugares y planes pensados para ti. Con Órbita, encuentra
               inspiración para salir, compartir y disfrutar cada momento.
             </p>
-            <button class="descargas-boton" type="button" disabled>
+            <button class="mt-7 inline-flex min-h-[3.25rem] cursor-not-allowed items-center justify-center gap-[0.65rem] rounded-full border-0 bg-[var(--interactive-primary)] px-[1.4rem] py-[0.8rem] font-[var(--font-body)] text-[0.95rem] font-bold text-white opacity-70" type="button" disabled>
               Descargar para Android
-              <i data-lucide="download" aria-hidden="true"></i>
+              <i class="size-[1.1rem]" data-lucide="download" aria-hidden="true"></i>
             </button>
           </div>
         </div>
