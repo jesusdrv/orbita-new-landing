@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/quienes-somos.css" />
   <link rel="stylesheet" href="css/que-ofrecemos.css" />
   <link rel="stylesheet" href="css/que-ofrecemos-parte-dos.css" />
+  <link rel="stylesheet" href="css/descargas.css" />
   <link rel="stylesheet" href="css/footer.css" />
 </head>
 <body class="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)] antialiased">
@@ -57,7 +58,32 @@
          SECCIÓN 5: DESCARGAS / QR
          Rama: feat/descargas | CSS: (utilidades Tailwind o CSS propio)
          =================================================================== -->
-    <section id="descargas" class="descargas"></section>
+    <section id="descargas" class="descargas" aria-labelledby="descargas-titulo">
+      <div class="descargas-card container">
+        <div class="descargas-etiqueta">Descargas</div>
+
+        <div class="descargas-contenido">
+          <div class="descargas-qr">
+            <div class="descargas-qr-marco">
+              <img src="img/qr-descargas.png" alt="Código QR para descargar Órbita" />
+            </div>
+            <p class="descargas-qr-instruccion">Escanéalo para descargar</p>
+          </div>
+
+          <div class="descargas-informacion">
+            <h2 id="descargas-titulo">Tus próximos planes empiezan en Órbita</h2>
+            <p class="descargas-descripcion">
+              Descubre experiencias, lugares y planes pensados para ti. Con Órbita, encuentra
+              inspiración para salir, compartir y disfrutar cada momento.
+            </p>
+            <button class="descargas-boton" type="button" disabled>
+              Descargar para Android
+              <i data-lucide="download" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =====================================================================
