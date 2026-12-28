@@ -1,85 +1,222 @@
 /* ==========================================================================
    SECCIÓN: QUIÉNES SOMOS — Órbita / Parcheapp
-   Entrada de Tailwind + estilos de la sección con @apply.
-   Compilar con: npm run build:css  →  css/output.css
+   CSS plano de la sección; usa las variables de css/global.css.
    ========================================================================== */
 
-@import "tailwindcss";
-@source "../index.html";
-
 .quienes-somos {
-  @apply py-10 sm:py-12 lg:py-16;
+  padding-block: 40px;
 }
 
-/* --------------------------------------------------------------------------
-   Layout
-   -------------------------------------------------------------------------- */
 .quienes-somos__inner {
-  @apply grid grid-cols-1 items-center gap-10 lg:grid-cols-[41%_minmax(0,1fr)] lg:gap-7;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
 }
 
-/* --------------------------------------------------------------------------
-   Columna multimedia (poster + badge + play)
-   -------------------------------------------------------------------------- */
 .quienes-somos__media {
-  @apply relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none;
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  margin-inline: auto;
 }
 
 .quienes-somos__poster {
-  @apply block aspect-[356/300] w-full rounded-2xl object-cover select-none;
+  display: block;
+  width: 100%;
+  aspect-ratio: 356 / 300;
+  object-fit: cover;
+  border-radius: 16px;
+  user-select: none;
 }
 
 .quienes-somos__badge {
-  @apply absolute -top-4 right-0 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d78a03] pr-4 pl-[18px] font-(family-name:--font-body) text-[10px] leading-none font-semibold whitespace-nowrap text-[#221605] sm:-top-5 sm:-right-6 lg:-top-7 lg:-right-12;
+  position: absolute;
+  top: -16px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 18px;
+  border-radius: 12px;
+  background-color: #d78a03;
+  color: #221605;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .quienes-somos__badge-icon {
-  @apply size-3.5 shrink-0 fill-current;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: currentColor;
 }
 
 .quienes-somos__play {
-  @apply absolute top-1/2 left-1/2 flex size-28 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[10px] border-black bg-transparent p-0 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--amber-300) lg:size-[133px] lg:border-[14px];
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  padding: 0;
+  border: 10px solid #000;
+  border-radius: 9999px;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.quienes-somos__play:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.quienes-somos__play:focus-visible {
+  outline: 2px solid var(--amber-300);
+  outline-offset: 4px;
 }
 
 .quienes-somos__play-icon {
-  @apply ml-2 block h-0 w-0 border-y-[18px] border-l-[30px] border-y-transparent border-l-black lg:ml-2.5 lg:border-y-[24px] lg:border-l-[42px];
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 8px;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-left: 30px solid #000;
 }
 
-/* --------------------------------------------------------------------------
-   Columna de contenido
-   -------------------------------------------------------------------------- */
 .quienes-somos__content {
-  @apply min-w-0;
+  min-width: 0;
 }
 
 .quienes-somos__title {
-  @apply mb-2.5 font-(family-name:--font-heading) text-2xl leading-tight font-bold tracking-tight text-(--text-primary) sm:text-3xl;
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 .quienes-somos__lead {
-  @apply mb-6 max-w-2xl font-(family-name:--font-body) text-sm leading-relaxed text-(--magenta-100) sm:text-base;
+  max-width: 672px;
+  margin-bottom: 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.625;
+  color: var(--magenta-100);
 }
 
-/* --------------------------------------------------------------------------
-   Tarjetas (grid 2 x 2)
-   -------------------------------------------------------------------------- */
 .quienes-somos__cards {
-  @apply grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 16px;
 }
 
 .qs-card {
-  @apply rounded-xl bg-(--surface-card) p-4;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--surface-card);
 }
 
-.qs-card--cultura   { @apply [&>*]:text-[#ffb1c6]; }
-.qs-card--seguridad { @apply [&>*]:text-[#00dbe9]; }
-.qs-card--comunidad { @apply [&>*]:text-[#ffb95f]; }
-.qs-card--tech      { @apply [&>*]:text-[#ff4991]; }
+/* Color del título y del icono de cada tarjeta */
+.qs-card--cultura > *   { color: #ffb1c6; }
+.qs-card--seguridad > * { color: var(--status-success-radar); }
+.qs-card--comunidad > * { color: #ffb95f; }
+.qs-card--tech > *      { color: #ff4991; }
 
 .qs-card__title {
-  @apply mb-1 flex items-center gap-1.5 font-(family-name:--font-heading) text-base font-semibold [&>svg]:size-4 [&>svg]:shrink-0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.qs-card__title > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .qs-card__text {
-  @apply font-(family-name:--font-body) text-xs leading-normal text-(--magenta-100);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--magenta-100);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive (mismos breakpoints que Tailwind: sm 640px, lg 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .quienes-somos {
+    padding-block: 48px;
+  }
+
+  .quienes-somos__badge {
+    top: -20px;
+    right: -24px;
+  }
+
+  .quienes-somos__title {
+    font-size: 30px;
+  }
+
+  .quienes-somos__lead {
+    font-size: 16px;
+  }
+
+  .quienes-somos__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .quienes-somos {
+    padding-block: 64px;
+  }
+
+  .quienes-somos__inner {
+    grid-template-columns: 41% minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .quienes-somos__media {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .quienes-somos__badge {
+    top: -28px;
+    right: -48px;
+  }
+
+  .quienes-somos__play {
+    width: 133px;
+    height: 133px;
+    border-width: 14px;
+  }
+
+  .quienes-somos__play-icon {
+    margin-left: 10px;
+    border-top-width: 24px;
+    border-bottom-width: 24px;
+    border-left-width: 42px;
+  }
 }
