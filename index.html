@@ -16,7 +16,6 @@
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/header.css" />
   <link rel="stylesheet" href="css/hero.css" />
-  <link rel="stylesheet" href="css/quienes-somos.css" />
   <link rel="stylesheet" href="css/que-ofrecemos.css" />
   <link rel="stylesheet" href="css/que-ofrecemos-parte-dos.css" />
   <link rel="stylesheet" href="css/footer.css" />
@@ -51,76 +50,78 @@
          SECCIÓN 2: QUIÉNES SOMOS
          Rama: quienes-somos | Estilos: utilidades Tailwind en el HTML
          =================================================================== -->
-    <section id="quienes-somos" class="quienes-somos" aria-labelledby="qs-title">
-      <div class="container quienes-somos__inner">
+    <section id="quienes-somos" class="py-10 sm:py-12 lg:py-16" aria-labelledby="qs-title">
+      <div class="container grid grid-cols-1 items-center gap-10 lg:grid-cols-[41%_minmax(0,1fr)] lg:gap-7">
 
         <!-- Columna multimedia -->
-        <div class="quienes-somos__media">
+        <div class="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
           <img
-            class="quienes-somos__poster"
+            class="block aspect-[356/300] w-full rounded-2xl object-cover select-none"
             src="img/quienes-somos-poster.webp"
             alt="Ilustración de un astronauta sobre un pin naranja de ubicación, rodeado de música, globos, disco y cerveza, sobre un mapa de Cali"
             width="356"
             height="300"
             loading="lazy"
           />
-          <span class="quienes-somos__badge">
-            <svg class="quienes-somos__badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <span class="absolute -top-4 right-0 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d78a03] pr-4 pl-[18px] font-(family-name:--font-body) text-[10px] leading-none font-semibold whitespace-nowrap text-[#221605] sm:-top-5 sm:-right-6 lg:-top-7 lg:-right-12">
+            <svg class="size-3.5 shrink-0 fill-current" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
             </svg>
             Orgullo 100% Caleño
           </span>
-          <button type="button" class="quienes-somos__play" aria-label="Reproducir video de Quiénes Somos">
-            <span class="quienes-somos__play-icon" aria-hidden="true"></span>
+          <button type="button" class="absolute top-1/2 left-1/2 flex size-28 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[10px] border-black bg-transparent p-0 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--amber-300) lg:size-[133px] lg:border-[14px]" aria-label="Reproducir video de Quiénes Somos">
+            <span class="ml-2 block h-0 w-0 border-y-[18px] border-l-[30px] border-y-transparent border-l-black lg:ml-2.5 lg:border-y-[24px] lg:border-l-[42px]" aria-hidden="true"></span>
           </button>
         </div>
 
         <!-- Columna de contenido -->
-        <div class="quienes-somos__content">
-          <h2 id="qs-title" class="quienes-somos__title">Quiénes Somos</h2>
-          <p class="quienes-somos__lead">
+        <div class="min-w-0">
+          <h2 id="qs-title" class="mb-2.5 font-(family-name:--font-heading) text-2xl leading-tight font-bold tracking-tight text-(--text-primary) sm:text-3xl">
+            Quiénes Somos
+          </h2>
+          <p class="mb-6 max-w-2xl font-(family-name:--font-body) text-sm leading-relaxed text-(--magenta-100) sm:text-base">
             La idea de Orbita nace de la visión de conectar a la comunidad con los mejores espacios
             gastronómicos, musicales y culturales de Santiago de Cali, revalorizando el talento local y
             promoviendo una experiencia nocturna segura y transparente.
           </p>
 
-          <ul class="quienes-somos__cards">
-          <li class="qs-card qs-card--cultura">
-            <h3 class="qs-card__title">
+          <ul class="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
+          <li class="rounded-xl bg-(--surface-card) p-4">
+            <h3 class="mb-1 flex items-center gap-1.5 font-(family-name:--font-heading) text-base font-semibold [&>*]:text-[#ffb1c6] [&>svg]:size-4 [&>svg]:shrink-0">
               <i data-lucide="drama" aria-hidden="true"></i>
               <span>Cultura Local Viva</span>
             </h3>
-            <p class="qs-card__text">
+            <p class="font-(family-name:--font-body) text-xs leading-normal text-(--magenta-100)">
               Impulsamos a melómanos, escuelas de baile, restaurantes tradicionales y emprendedores
               caleños que hacen latir la ciudad.
             </p>
           </li>
-          <li class="qs-card qs-card--seguridad">
-            <h3 class="qs-card__title">
+          <li class="rounded-xl bg-(--surface-card) p-4">
+            <h3 class="mb-1 flex items-center gap-1.5 font-(family-name:--font-heading) text-base font-semibold [&>*]:text-[#00dbe9] [&>svg]:size-4 [&>svg]:shrink-0">
               <i data-lucide="shield-check" aria-hidden="true"></i>
               <span>Seguridad Nocturna</span>
             </h3>
-            <p class="qs-card__text">
+            <p class="font-(family-name:--font-body) text-xs leading-normal text-(--magenta-100)">
               Rutas recomendadas, validación de zonas transitadas y convenios con transporte seguro
               para que tu parche vuelva tranquilo.
             </p>
           </li>
-          <li class="qs-card qs-card--comunidad">
-            <h3 class="qs-card__title">
+          <li class="rounded-xl bg-(--surface-card) p-4">
+            <h3 class="mb-1 flex items-center gap-1.5 font-(family-name:--font-heading) text-base font-semibold [&>*]:text-[#ffb95f] [&>svg]:size-4 [&>svg]:shrink-0">
               <i data-lucide="users" aria-hidden="true"></i>
               <span>Comunidad Unida</span>
             </h3>
-            <p class="qs-card__text">
+            <p class="font-(family-name:--font-body) text-xs leading-normal text-(--magenta-100)">
               Fomentamos la camaradería caleña. Parches compartidos, reseñas honestas y la mejor
               hospitalidad del Valle del Cauca.
             </p>
           </li>
-          <li class="qs-card qs-card--tech">
-            <h3 class="qs-card__title">
+          <li class="rounded-xl bg-(--surface-card) p-4">
+            <h3 class="mb-1 flex items-center gap-1.5 font-(family-name:--font-heading) text-base font-semibold [&>*]:text-[#ff4991] [&>svg]:size-4 [&>svg]:shrink-0">
               <i data-lucide="monitor-smartphone" aria-hidden="true"></i>
               <span>Tecnología Accesible</span>
             </h3>
-            <p class="qs-card__text">
+            <p class="font-(family-name:--font-body) text-xs leading-normal text-(--magenta-100)">
               Una plataforma ágil, liviana y diseñada tanto para el usuario ocasional como para el
               explorador urbano.
             </p>
