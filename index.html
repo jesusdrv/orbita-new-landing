@@ -9,11 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind por CDN (sin instalar nada) -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
   <!-- Variables globales y hojas por sección -->
   <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/descargas-qr.css" />
   <link rel="stylesheet" href="css/header.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/quienes-somos.css" />
@@ -21,7 +19,7 @@
   <link rel="stylesheet" href="css/que-ofrecemos-parte-dos.css" />
   <link rel="stylesheet" href="css/footer.css" />
 </head>
-<body class="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)] antialiased">
+<body>
   <!-- =====================================================================
        SECCIÓN: HEADER
        Rama: feat/header | CSS: css/header.css
@@ -57,7 +55,41 @@
          SECCIÓN 5: DESCARGAS / QR
          Rama: feat/descargas | CSS: (utilidades Tailwind o CSS propio)
          =================================================================== -->
-    <section id="descargas" class="descargas"></section>
+    <section id="descargas" class="descargas" aria-labelledby="descargas-titulo">
+      <div class="descargas-container">
+        <div class="descargas-card">
+          <h2 id="descargas-titulo" class="descargas-titulo">Descargas</h2>
+
+          <div class="descargas-content">
+            <div class="descargas-qr">
+              <div class="descargas-qr-frame">
+                <img
+                  src="img/qr-android.png"
+                  alt="Código QR de ejemplo para descargar la aplicación Órbita"
+                  width="768"
+                  height="768"
+                />
+              </div>
+              <p class="descargas-qr-caption">Escanea para descargar</p>
+            </div>
+
+            <div class="descargas-info">
+              <p class="descargas-kicker">Tu próxima aventura empieza aquí</p>
+              <p class="descargas-texto">
+                Escanea el código con la cámara de tu celular y descarga Órbita
+                para descubrir lugares, planes y experiencias únicas en Cali.
+              </p>
+              <button class="descargas-boton" type="button" disabled aria-label="Descargar Órbita para Android">
+                Descargar para Android
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =====================================================================
