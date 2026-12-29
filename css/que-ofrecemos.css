@@ -1,0 +1,224 @@
+#que-ofrecemos,
+#que-ofrecemos *,
+#que-ofrecemos *::before,
+#que-ofrecemos *::after {
+  box-sizing: border-box;
+}
+
+#que-ofrecemos {
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  padding: clamp(2rem, 5vw, 3.75rem) 1.5rem;
+}
+
+#que-ofrecemos .container-QueOfre {
+  max-width: var(--container-max);
+}
+
+/* Encabezado */
+#que-ofrecemos .header-QueOfre {
+  max-width: 1020px;
+  margin-top: 0;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+
+#que-ofrecemos .badge-QueOfre {
+  padding: 0.48rem 1.3rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--navy-700) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--navy-500) 65%, transparent);
+  color: color-mix(in srgb, var(--amber-500) 52%, var(--text-primary));
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 2.1vw, 1.45rem);
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+}
+
+#que-ofrecemos .tittle-QueOfre {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+#que-ofrecemos .subtittle-QueOfre {
+  max-width: 620px;
+  font-size: clamp(0.84rem, 1.1vw, 0.92rem);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--magenta-400) 22%, var(--text-secondary));
+}
+
+/* Tarjetas base (usa article. para no chocar con p.Card-QueOfre-IA) */
+#que-ofrecemos article.Card-QueOfre-Radar,
+#que-ofrecemos article.Card-QueOfre-IA,
+#que-ofrecemos article.Card-QueOfre-Benef {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.2rem 1.35rem;
+  transition: border-color 0.25s ease;
+}
+
+#que-ofrecemos article.Card-QueOfre-Radar {
+  --accent: var(--magenta-400);
+  --accent-bg: color-mix(in srgb, var(--magenta-500) 16%, transparent);
+}
+
+#que-ofrecemos article.Card-QueOfre-IA {
+  --accent: var(--status-success-radar);
+  --accent-bg: color-mix(in srgb, var(--status-success-radar) 15%, transparent);
+}
+
+#que-ofrecemos article.Card-QueOfre-Benef {
+  --accent: color-mix(in srgb, var(--amber-500) 58%, var(--text-primary));
+  --accent-bg: color-mix(in srgb, var(--amber-500) 15%, transparent);
+}
+
+#que-ofrecemos article.Card-QueOfre-Radar:hover,
+#que-ofrecemos article.Card-QueOfre-IA:hover,
+#que-ofrecemos article.Card-QueOfre-Benef:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Íconos superiores (respeta Card-QueOfre-Ia-Icon con 'a' minúscula) */
+#que-ofrecemos .Card-QueOfre-Radar-Icon,
+#que-ofrecemos .Card-QueOfre-Ia-Icon,
+#que-ofrecemos .Card-QueOfre-Benef-Icon {
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  margin-bottom: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+/* Títulos y textos (cubre también h3 y p sin clase de la tarjeta 3) */
+#que-ofrecemos .Card-QueOfre-Tittle,
+#que-ofrecemos article.Card-QueOfre-Benef > h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+#que-ofrecemos .Card-QueOfre-Text,
+#que-ofrecemos article.Card-QueOfre-Benef > p {
+  margin: 0 0 1.05rem;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: color-mix(in srgb, var(--magenta-400) 22%, var(--text-secondary));
+  overflow-wrap: break-word;
+}
+
+#que-ofrecemos .Card-QueOfre-Text:last-child,
+#que-ofrecemos article.Card-QueOfre-Benef > p:last-child {
+  margin-bottom: 0;
+}
+
+/* "Puntos Órbita" en blanco suave como en el Figma */
+#que-ofrecemos article.Card-QueOfre-Benef > p strong {
+  color: var(--text-primary);
+}
+
+/* Bloques inferiores */
+#que-ofrecemos .Card-QueOfre-IA-Widget,
+#que-ofrecemos .Card-QueOfre-Benef-Widget {
+  background: color-mix(in srgb, var(--navy-950) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 60%, transparent);
+  border-radius: 9px;
+  padding: 0.58rem 0.78rem;
+}
+
+/* Widget Tarjeta 2: Orbitito */
+#que-ofrecemos .Card-QueOfre-IA-Widget {
+  transition: border-color 0.2s ease;
+}
+
+#que-ofrecemos .Card-QueOfre-IA-Widget:hover {
+  border-color: color-mix(in srgb, var(--status-success-radar) 35%, transparent);
+}
+
+#que-ofrecemos .Card-QueOfre-IA-Widget p.Card-QueOfre-IA {
+  margin: 0 0 0.28rem;
+  font-size: 0.72rem;
+  line-height: 1.38;
+  color: color-mix(in srgb, var(--magenta-400) 16%, var(--magenta-100));
+  transition: opacity 0.25s ease;
+}
+
+#que-ofrecemos .Card-QueOfre-IA-Status {
+  gap: 0.34rem;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--status-success-radar);
+  transition: opacity 0.25s ease;
+}
+
+/* Widget Tarjeta 3: Puntos y botón */
+#que-ofrecemos .Card-QueOfre-Benef-Widget {
+  padding: 0.52rem 0.68rem;
+}
+
+#que-ofrecemos .Card-QueOfre-Benef-Widget-Info {
+  gap: 0.32rem;
+  font-size: clamp(0.68rem, 0.8vw, 0.72rem);
+  color: color-mix(in srgb, var(--amber-300) 62%, var(--text-secondary));
+}
+
+#que-ofrecemos .Card-QueOfre-Benef-Widget-Info svg {
+  color: color-mix(in srgb, var(--amber-500) 62%, var(--text-secondary));
+}
+
+#que-ofrecemos .Card-QueOfre-Btn {
+  border-radius: 5px;
+  padding: 0.32rem 0.58rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.66rem, 0.75vw, 0.7rem);
+  line-height: 1.2;
+  color: var(--navy-950);
+  background: var(--interactive-primary);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+#que-ofrecemos .Card-QueOfre-Btn:hover:not(:disabled) {
+  background: var(--interactive-hover);
+}
+
+#que-ofrecemos .Card-QueOfre-Btn:active:not(:disabled) {
+  background: var(--interactive-active);
+  color: var(--text-primary);
+  transform: scale(0.97);
+}
+
+#que-ofrecemos .Card-QueOfre-Btn:focus-visible {
+  outline: 2px solid var(--interactive-hover);
+  outline-offset: 2px;
+}
+
+#que-ofrecemos .Card-QueOfre-Btn:disabled {
+  background: var(--interactive-disabled);
+  color: var(--text-primary);
+  cursor: not-allowed;
+}
+
+/* Ajuste vertical de íconos en móvil */
+@media (max-width: 640px) {
+  #que-ofrecemos .Card-QueOfre-Radar-Icon,
+  #que-ofrecemos .Card-QueOfre-Ia-Icon,
+  #que-ofrecemos .Card-QueOfre-Benef-Icon {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #que-ofrecemos article.Card-QueOfre-Radar,
+  #que-ofrecemos article.Card-QueOfre-IA,
+  #que-ofrecemos article.Card-QueOfre-Benef,
+  #que-ofrecemos .Card-QueOfre-IA-Widget,
+  #que-ofrecemos .Card-QueOfre-IA-Widget p.Card-QueOfre-IA,
+  #que-ofrecemos .Card-QueOfre-IA-Status,
+  #que-ofrecemos .Card-QueOfre-Btn {
+    transition: none;
+  }
+}
