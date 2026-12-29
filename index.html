@@ -12,6 +12,14 @@
   <!-- Tailwind por CDN (sin instalar nada) -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+  <!-- Tema de Tailwind: fuentes heredadas de los tokens de global.css -->
+  <style type="text/tailwindcss">
+    @theme {
+      --font-heading: "Outfit", sans-serif;
+      --font-body: "DM Sans", sans-serif;
+    }
+  </style>
+
   <!-- Variables globales y hojas por sección -->
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/header.css" />
@@ -24,9 +32,116 @@
 <body class="min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)] antialiased">
   <!-- =====================================================================
        SECCIÓN: HEADER
-       Rama: feat/header | CSS: css/header.css
+       Rama: feat/header | CSS: Tailwind (utilidades) + css/header.css (offset)
        ===================================================================== -->
-  <header id="top" class="site-header"></header>
+  <header
+    id="top"
+    class="site-header sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--glass-blur-nocturno)] backdrop-blur-[12px]"
+  >
+    <div class="mx-auto flex h-[var(--header-height)] w-[90%] max-w-[var(--container-max)] items-center justify-between gap-6">
+
+      <!-- ========== Logo ========== -->
+      <a
+        href="#hero"
+        class="group flex shrink-0 items-center gap-2.5"
+        aria-label="Órbita - Volver al inicio"
+      >
+        <span class="size-9 transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6 lg:size-11" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="size-full" xmlns="http://www.w3.org/2000/svg">
+            <!-- Llama -->
+            <path d="M32 60c-5-5-8-10-8-15h16c0 5-3 10-8 15z" fill="#f42582" />
+            <path d="M32 56c-2.5-3-4-6-4-9h8c0 3-1.5 6-4 9z" fill="#ff4d9b" />
+            <!-- Aletas -->
+            <path d="M20 34c-5 3-8 8-8 14l8-5z" fill="#4d0524" />
+            <path d="M44 34c5 3 8 8 8 14l-8-5z" fill="#4d0524" />
+            <!-- Cuerpo -->
+            <path d="M32 4c9 9 13 20 13 31H19C19 24 23 13 32 4z" fill="#dde2f5" />
+            <path d="M32 4c9 9 13 20 13 31h-7C38 24 36 13 32 4z" fill="#a3acc5" />
+            <!-- Ventana -->
+            <circle cx="32" cy="24" r="7" fill="#0d1320" />
+            <circle cx="32" cy="24" r="4.2" fill="#3d4868" />
+            <!-- Punta -->
+            <path d="M32 4c2 2 3.7 4.2 5.2 6.5C35.4 9 33.7 8 32 8s-3.4 1-5.2 2.5C28.3 8.2 30 6 32 4z" fill="#f42582" />
+          </svg>
+        </span>
+        <span class="font-heading text-2xl font-extrabold leading-none tracking-[2px] text-[var(--text-primary)] lg:text-[34px]">
+          ÓRBITA
+        </span>
+        <span class="mt-1 hidden shrink-0 grid-cols-2 gap-1 self-start sm:grid" aria-hidden="true">
+          <i class="size-[5px] rounded-full bg-[var(--text-primary)]"></i>
+          <i class="size-[5px] rounded-full bg-[var(--text-primary)]"></i>
+          <i class="size-[5px] rounded-full bg-[var(--text-primary)]"></i>
+          <i class="size-[5px] rounded-full bg-[var(--text-primary)]"></i>
+        </span>
+      </a>
+
+      <!-- ========== Navegación: enlaces a secciones (móvil: panel desplegable) ========== -->
+      <nav
+        id="header-nav"
+        data-open="false"
+        aria-label="Navegación principal"
+        class="invisible absolute left-0 top-full max-h-0 w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--glass-blur-nocturno)] opacity-0 shadow-[0_20px_40px_rgba(0,0,0,0.45)] backdrop-blur-[12px] transition-all duration-300 data-[open=true]:visible data-[open=true]:max-h-[420px] data-[open=true]:opacity-100 lg:static lg:flex lg:max-h-none lg:w-auto lg:flex-1 lg:justify-center lg:border-0 lg:bg-transparent lg:opacity-100 lg:shadow-none lg:visible lg:backdrop-blur-none"
+      >
+        <ul class="flex w-full flex-col items-stretch px-[5%] py-2 lg:flex-row lg:items-center lg:gap-8 lg:px-0 lg:py-0 xl:gap-10">
+          <li>
+            <a
+              href="#que-ofrecemos"
+              class="relative block border-b border-[var(--border-subtle)] px-1 py-4 font-heading text-base font-bold text-[var(--magenta-500)] transition-colors after:absolute after:bottom-0 after:left-1 after:h-0.5 after:w-0 after:rounded-full after:bg-[var(--magenta-400)] after:transition-all after:duration-200 hover:text-[var(--magenta-400)] hover:after:w-[calc(100%_-_0.5rem)] data-[active=true]:text-[var(--magenta-400)] data-[active=true]:after:w-[calc(100%_-_0.5rem)] lg:border-0 lg:px-0 lg:py-1.5 lg:text-[15px] xl:text-base"
+            >¿Qué Ofrecemos?</a>
+          </li>
+          <li>
+            <a
+              href="#quienes-somos"
+              class="relative block border-b border-[var(--border-subtle)] px-1 py-4 font-heading text-base font-bold text-[var(--magenta-500)] transition-colors after:absolute after:bottom-0 after:left-1 after:h-0.5 after:w-0 after:rounded-full after:bg-[var(--magenta-400)] after:transition-all after:duration-200 hover:text-[var(--magenta-400)] hover:after:w-[calc(100%_-_0.5rem)] data-[active=true]:text-[var(--magenta-400)] data-[active=true]:after:w-[calc(100%_-_0.5rem)] lg:border-0 lg:px-0 lg:py-1.5 lg:text-[15px] xl:text-base"
+            >¿Quiénes somos?</a>
+          </li>
+          <li>
+            <a
+              href="#descargas"
+              class="relative block border-b border-[var(--border-subtle)] px-1 py-4 font-heading text-base font-bold text-[var(--magenta-500)] transition-colors after:absolute after:bottom-0 after:left-1 after:h-0.5 after:w-0 after:rounded-full after:bg-[var(--magenta-400)] after:transition-all after:duration-200 hover:text-[var(--magenta-400)] hover:after:w-[calc(100%_-_0.5rem)] data-[active=true]:text-[var(--magenta-400)] data-[active=true]:after:w-[calc(100%_-_0.5rem)] lg:border-0 lg:px-0 lg:py-1.5 lg:text-[15px] xl:text-base"
+            >Descargas</a>
+          </li>
+          <!-- CTA dentro del menú: solo móvil -->
+          <li class="mt-4 lg:hidden">
+            <!-- TODO: reemplazar #hero por la sección o URL del mapa cuando exista -->
+            <a
+              href="#hero"
+              class="flex w-full items-center justify-center gap-2.5 rounded-[var(--radius-card)] bg-[var(--magenta-500)] px-5 py-3.5 font-heading text-base font-bold text-white transition-colors hover:bg-[var(--magenta-400)]"
+            >
+              <i data-lucide="compass" class="size-[18px]" aria-hidden="true"></i>
+              Ver Mapa
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ========== CTA "Ver Mapa": solo escritorio ========== -->
+      <!-- TODO: reemplazar #hero por la sección o URL del mapa cuando exista -->
+      <a
+        href="#hero"
+        class="hidden shrink-0 items-center gap-2.5 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-card)] px-5 py-2.5 font-heading text-[15px] font-semibold text-[var(--text-primary)] transition-all hover:-translate-y-0.5 hover:border-[var(--magenta-700)] hover:bg-[var(--navy-700)] lg:inline-flex"
+      >
+        <i data-lucide="compass" class="size-[18px]" aria-hidden="true"></i>
+        Ver Mapa
+      </a>
+
+      <!-- ========== Menú hamburguesa: solo móvil ========== -->
+      <button
+        id="header-burger"
+        data-open="false"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="header-nav"
+        class="group flex size-11 shrink-0 flex-col justify-center gap-[5px] rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-2.5 transition-colors hover:bg-[var(--navy-700)] lg:hidden"
+      >
+        <span class="h-[2.5px] w-full rounded-[3px] bg-[var(--text-primary)] transition-transform duration-300 group-data-[open=true]:translate-y-[7.5px] group-data-[open=true]:rotate-45"></span>
+        <span class="h-[2.5px] w-full rounded-[3px] bg-[var(--text-primary)] transition-opacity duration-200 group-data-[open=true]:opacity-0"></span>
+        <span class="h-[2.5px] w-full rounded-[3px] bg-[var(--text-primary)] transition-transform duration-300 group-data-[open=true]:-translate-y-[7.5px] group-data-[open=true]:-rotate-45"></span>
+      </button>
+
+    </div>
+  </header>
 
   <main>
     <!-- ===================================================================

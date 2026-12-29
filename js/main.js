@@ -4,8 +4,80 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
+  initHeader();
   initQueOfrecemos();
 });
+
+/* Tarea 1: Header responsivo (menú hamburguesa + enlaces a secciones) */
+function initHeader() {
+  const nav = document.getElementById('header-nav');
+  const burger = document.getElementById('header-burger');
+  if (!nav || !burger) return;
+
+  // Abrir / cerrar el panel (el estado vive en data-open, que Tailwind lee
+  // con las variantes data-[open=true]: y group-data-[open=true]:)
+  const setOpen = (open) => {
+    nav.dataset.open = String(open);
+    burger.dataset.open = String(open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+
+  const isOpen = () => nav.dataset.open === 'true';
+
+  // 1. Abrir / cerrar con el botón hamburguesa
+  burger.addEventListener('click', () => setOpen(!isOpen()));
+
+  // 2. Cerrar al tocar cualquier enlace del menú
+  nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  // 3. Cerrar al hacer clic fuera del header
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !event.target.closest('#top')) setOpen(false);
+  });
+
+  // 4. Cerrar con la tecla Escape
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) setOpen(false);
+  });
+
+  // 5. Cerrar al volver a la vista de escritorio
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024 && isOpen()) setOpen(false);
+  });
+
+  // 6. Resaltar el enlace de la sección que está en pantalla
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter((section) => section && section.offsetHeight > 0);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          links.forEach((link) => {
+            if (link.getAttribute('href') === id) {
+              link.dataset.active = 'true';
+            } else {
+              delete link.dataset.active;
+            }
+          });
+        });
+      },
+      {
+        rootMargin: '-40% 0px -55% 0px', // banda central de la pantalla
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+}
 
 /* Tarea 4: ¿Qué Ofrecemos? */
 function initQueOfrecemos() {
