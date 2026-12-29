@@ -45,82 +45,88 @@
          SECCIÓN 4: QUÉ OFRECEMOS (PARTE 2)
          Rama: feat/que-ofrecemos-parte-dos | CSS: css/que-ofrecemos-parte-dos.css
          =================================================================== -->
-    <section id="que-ofrecemos-parte-dos" class="que-ofrecemos-dos">
-     <div class="container">
-    <div class="qo-grid">
+<section id="que-ofrecemos-parte-dos" class="que-ofrecemos-dos py-16">
+  <div class="mx-auto w-[90%] max-w-[var(--container-max)]">
+    <ol class="grid list-none grid-cols-1 gap-6 min-[961px]:grid-cols-3">
 
       <!-- Card 01 -->
-      <article class="qo-card qo-card--magenta">
-        <div class="qo-card__header">
-          <span class="qo-card__num" aria-hidden="true">01</span>
-          <div class="qo-card__icon" aria-hidden="true">
-            <i data-lucide="sliders-horizontal"></i>
+      <li class="flex">
+        <article class="qo-card qo-card--magenta flex w-full flex-col rounded-[var(--radius-card)] border border-[color:var(--border-subtle)] bg-[color:var(--surface-card)] p-7 transition-[border-color,transform] duration-[250ms] ease-[ease] hover:-translate-y-0.5 hover:border-[color:var(--qo-border-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="mb-6 flex items-center justify-between">
+            <span class="text-4xl font-bold leading-none tracking-tight text-[color:var(--qo-num-color)] [font-family:var(--font-heading)]" aria-hidden="true">01</span>
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[color:var(--qo-icon-bg)] text-[color:var(--qo-icon-color)] [&_svg]:h-5 [&_svg]:w-5" aria-hidden="true">
+              <i data-lucide="sliders-horizontal"></i>
+            </div>
           </div>
-        </div>
 
-        <h3 class="qo-card__title">Elige tu Vibra</h3>
-        <p class="qo-card__desc">
-          Filtra por Salsa Brava, Cócteles Panorámicos, Comida de Autor o Música en Vivo según el ánimo de tu grupo.
-        </p>
+          <h3 class="mb-3 text-xl font-semibold text-[color:var(--text-primary)]">Elige tu Vibra</h3>
+          <p class="mb-6 text-[0.9375rem] leading-[1.55] text-[color:var(--magenta-100)]">
+            Filtra por Salsa Brava, Cócteles Panorámicos, Comida de Autor o Música en Vivo según el ánimo de tu grupo.
+          </p>
 
-        <div class="qo-card__footer qo-tags">
-          <span class="qo-tag qo-tag--magenta">#SalsaEnSanAntonio</span>
-          <span class="qo-tag qo-tag--cyan">#RooftopChill</span>
-        </div>
-      </article>
+          <div class="mt-auto flex flex-wrap gap-2">
+            <span class="inline-flex items-center rounded-[var(--radius-pill)] border border-[color:var(--border-subtle)] bg-[color:var(--navy-900)] px-3 py-[5px] text-xs font-semibold text-[color:var(--magenta-100)]">#SalsaEnSanAntonio</span>
+            <span class="inline-flex items-center rounded-[var(--radius-pill)] border border-[color:var(--border-subtle)] bg-[color:var(--navy-900)] px-3 py-[5px] text-xs font-semibold text-[color:var(--status-success-radar)]">#RooftopChill</span>
+          </div>
+        </article>
+      </li>
 
       <!-- Card 02 -->
-      <article class="qo-card qo-card--amber">
-        <div class="qo-card__header">
-          <span class="qo-card__num" aria-hidden="true">02</span>
-          <div class="qo-card__icon" aria-hidden="true">
-            <i data-lucide="share-2"></i>
+      <li class="flex">
+        <article class="qo-card qo-card--amber flex w-full flex-col rounded-[var(--radius-card)] border border-[color:var(--border-subtle)] bg-[color:var(--surface-card)] p-7 transition-[border-color,transform] duration-[250ms] ease-[ease] hover:-translate-y-0.5 hover:border-[color:var(--qo-border-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="mb-6 flex items-center justify-between">
+            <span class="text-4xl font-bold leading-none tracking-tight text-[color:var(--qo-num-color)] [font-family:var(--font-heading)]" aria-hidden="true">02</span>
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[color:var(--qo-icon-bg)] text-[color:var(--qo-icon-color)] [&_svg]:h-5 [&_svg]:w-5" aria-hidden="true">
+              <i data-lucide="share-2"></i>
+            </div>
           </div>
-        </div>
 
-        <h3 class="qo-card__title">Invita a tu Parche con un Link</h3>
-        <p class="qo-card__desc">
-          Genera un enlace grupal donde todos votan el lugar preferido, confirman asistencia y dividen reservas automáticamente.
-        </p>
+          <h3 class="mb-3 text-xl font-semibold text-[color:var(--text-primary)]">Invita a tu Parche con un Link</h3>
+          <p class="mb-6 text-[0.9375rem] leading-[1.55] text-[color:var(--magenta-100)]">
+            Genera un enlace grupal donde todos votan el lugar preferido, confirman asistencia y dividen reservas automáticamente.
+          </p>
 
-        <div class="qo-card__footer qo-bar">
-          <span class="qo-bar__text qo-bar__text--mono">orbita.app/p/granada-viernes</span>
-          <button
-            type="button"
-            class="qo-bar__btn"
-            aria-label="Copiar enlace"
-            title="Copiar enlace"
-          >
-            <i data-lucide="copy" aria-hidden="true"></i>
-          </button>
-        </div>
-      </article>
+          <div class="mt-auto flex items-center justify-between gap-4 rounded-[10px] border border-[color:var(--border-subtle)] bg-[color:var(--navy-900)] px-3.5 py-2.5">
+            <span class="min-w-0 truncate font-mono text-[0.8125rem] text-[color:var(--magenta-100)]">orbita.app/p/granada-viernes</span>
+            <button
+              type="button"
+              class="-m-3.5 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-[color:var(--amber-500)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-0 focus-visible:outline-[color:var(--amber-500)] motion-reduce:transition-none [&_svg]:h-4 [&_svg]:w-4"
+              aria-label="Copiar enlace"
+              title="Copiar enlace"
+            >
+              <i data-lucide="copy" aria-hidden="true"></i>
+            </button>
+          </div>
+        </article>
+      </li>
 
       <!-- Card 03 -->
-      <article class="qo-card qo-card--cyan">
-        <div class="qo-card__header">
-          <span class="qo-card__num" aria-hidden="true">03</span>
-          <div class="qo-card__icon" aria-hidden="true">
-            <i data-lucide="party-popper"></i>
+      <li class="flex">
+        <article class="qo-card qo-card--cyan flex w-full flex-col rounded-[var(--radius-card)] border border-[color:var(--border-subtle)] bg-[color:var(--surface-card)] p-7 transition-[border-color,transform] duration-[250ms] ease-[ease] hover:-translate-y-0.5 hover:border-[color:var(--qo-border-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="mb-6 flex items-center justify-between">
+            <span class="text-4xl font-bold leading-none tracking-tight text-[color:var(--qo-num-color)] [font-family:var(--font-heading)]" aria-hidden="true">03</span>
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[color:var(--qo-icon-bg)] text-[color:var(--qo-icon-color)] [&_svg]:h-5 [&_svg]:w-5" aria-hidden="true">
+              <i data-lucide="party-popper"></i>
+            </div>
           </div>
-        </div>
 
-        <h3 class="qo-card__title">Vive la Noche y Gana Beneficios</h3>
-        <p class="qo-card__desc">
-          Disfruta sin filas presentando tu Pase Órbita digital, accede a mesas preferenciales y reclama tragos de cortesía.
-        </p>
+          <h3 class="mb-3 text-xl font-semibold text-[color:var(--text-primary)]">Vive la Noche y Gana Beneficios</h3>
+          <p class="mb-6 text-[0.9375rem] leading-[1.55] text-[color:var(--magenta-100)]">
+            Disfruta sin filas presentando tu Pase Órbita digital, accede a mesas preferenciales y reclama tragos de cortesía.
+          </p>
 
-        <div class="qo-card__footer qo-bar">
-          <span class="qo-bar__text">VIP Check-in QR</span>
-          <span class="qo-bar__icon" aria-hidden="true">
-            <i data-lucide="qr-code"></i>
-          </span>
-        </div>
-      </article>
+          <div class="mt-auto flex items-center justify-between gap-3 rounded-[10px] border border-[color:var(--border-subtle)] bg-[color:var(--navy-900)] px-3.5 py-2.5">
+            <span class="min-w-0 truncate text-[0.8125rem] text-[color:var(--magenta-100)]">VIP Check-in QR</span>
+            <span class="inline-flex shrink-0 items-center justify-center text-[color:var(--status-success-radar)] [&_svg]:h-4 [&_svg]:w-4" aria-hidden="true">
+              <i data-lucide="qr-code"></i>
+            </span>
+          </div>
+        </article>
+      </li>
 
-    </div>
+    </ol>
   </div>
-    </section>
+</section>
 
     <!-- ===================================================================
          SECCIÓN 2: QUIÉNES SOMOS

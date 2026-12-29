@@ -1,207 +1,27 @@
+
 @layer components {
   #que-ofrecemos-parte-dos {
-    padding: 64px 0;
-  }
-
-  #que-ofrecemos-parte-dos .qo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  /* Tarjeta base */
-  #que-ofrecemos-parte-dos .qo-card {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    padding: 28px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
-  }
-
-  #que-ofrecemos-parte-dos .qo-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(var(--qo-accent-rgb), 0.45);
-  }
-
-  /* Variantes de color (variables locales) */
-  #que-ofrecemos-parte-dos .qo-card--magenta {
-    --qo-accent-rgb: 244, 37, 130;
-    --qo-accent-color: var(--magenta-400);
-  }
-
-  #que-ofrecemos-parte-dos .qo-card--amber {
-    --qo-accent-rgb: 245, 158, 11;
-    --qo-accent-color: var(--amber-500);
-  }
-
-  #que-ofrecemos-parte-dos .qo-card--cyan {
-    --qo-accent-rgb: 0, 219, 233;
-    --qo-accent-color: var(--status-success-radar);
-  }
-
-  /* Cabecera: número + ícono circular */
-  #que-ofrecemos-parte-dos .qo-card__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-
-  #que-ofrecemos-parte-dos .qo-card__num {
-    font-family: var(--font-heading);
-    font-size: 2.25rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: rgba(var(--qo-accent-rgb), 0.42);
-  }
-
-  #que-ofrecemos-parte-dos .qo-card__icon {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: var(--radius-pill);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(var(--qo-accent-rgb), 0.14);
-    color: var(--qo-accent-color);
-  }
-
-  #que-ofrecemos-parte-dos .qo-card__icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Textos */
-  #que-ofrecemos-parte-dos .qo-card__title {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0 0 12px;
-  }
-
-  #que-ofrecemos-parte-dos .qo-card__desc {
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    color: var(--magenta-100);
-    line-height: 1.55;
-    margin: 0 0 24px;
-  }
-
-  /* Zona inferior */
-  #que-ofrecemos-parte-dos .qo-card__footer {
-    margin-top: auto;
-  }
-
-  /* Chips / Hashtags (Card 01) */
-  #que-ofrecemos-parte-dos .qo-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  #que-ofrecemos-parte-dos .qo-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    font-size: 0.75rem;
-    font-weight: 600;
-    background-color: var(--navy-900);
-    border: 1px solid var(--border-subtle);
-  }
-
-  #que-ofrecemos-parte-dos .qo-tag--magenta {
-    color: var(--magenta-100);
-  }
-
-  #que-ofrecemos-parte-dos .qo-tag--cyan {
-    color: var(--status-success-radar);
-  }
-
-  /* Barra inferior (Cards 02 y 03) */
-  #que-ofrecemos-parte-dos .qo-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background-color: var(--navy-900);
-    border: 1px solid var(--border-subtle);
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__text {
-    min-width: 0;
-    font-size: 0.8125rem;
-    color: var(--magenta-100);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__text--mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__btn,
-  #que-ofrecemos-parte-dos .qo-bar__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__btn {
-    background: none;
-    border: none;
-    padding: 6px;
-    margin: -6px;
-    border-radius: 6px;
-    cursor: pointer;
-    color: var(--amber-500);
-    transition: opacity 0.2s ease;
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__btn:hover {
-    opacity: 0.8;
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__btn:focus-visible {
-    outline: 2px solid var(--amber-500);
-    outline-offset: 0;
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__icon {
-    color: var(--status-success-radar);
-  }
-
-  #que-ofrecemos-parte-dos .qo-bar__btn svg,
-  #que-ofrecemos-parte-dos .qo-bar__icon svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  /* Responsive */
-  @media (max-width: 960px) {
-    #que-ofrecemos-parte-dos .qo-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Preferencia de movimiento reducido */
-  @media (prefers-reduced-motion: reduce) {
-    #que-ofrecemos-parte-dos .qo-card,
-    #que-ofrecemos-parte-dos .qo-bar__btn {
-      transition: none;
+    /* 1. Variantes de acento conectadas a global.css */
+    & .qo-card--magenta {
+      --qo-accent-base: var(--magenta-500);
+      --qo-icon-color: var(--magenta-400);
     }
 
-    #que-ofrecemos-parte-dos .qo-card:hover {
-      transform: none;
+    & .qo-card--amber {
+      --qo-accent-base: var(--amber-500);
+      --qo-icon-color: var(--amber-500);
+    }
+
+    & .qo-card--cyan {
+      --qo-accent-base: var(--status-success-radar);
+      --qo-icon-color: var(--status-success-radar);
+    }
+
+    /* 2. Opacidades derivadas (consumidas desde Tailwind en el HTML) */
+    & .qo-card {
+      --qo-border-hover: color-mix(in srgb, var(--qo-accent-base) 45%, transparent);
+      --qo-num-color: color-mix(in srgb, var(--qo-accent-base) 42%, transparent);
+      --qo-icon-bg: color-mix(in srgb, var(--qo-accent-base) 14%, transparent);
     }
   }
 }
