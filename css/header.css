@@ -1,0 +1,24 @@
+/* ==========================================================================
+   HEADER - ÓRBITA NEW LANDING
+   Rama: feat/header
+   Los estilos del header son utilidades Tailwind en index.html.
+   Este archivo solo guarda lo que no se expresa con utilidades:
+   1) Altura del header (compartida con el offset de anclas)
+   2) scroll-padding-top para que las anclas no queden debajo del header
+   ========================================================================== */
+
+:root {
+  --header-height: 78px; /* escritorio */
+}
+
+/* Compensación del header sticky al navegar hacia una sección por ancla */
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+/* Mismo breakpoint que lg de Tailwind (1024px) */
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 68px;
+  }
+}
