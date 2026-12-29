@@ -1,0 +1,30 @@
+/* ==========================================================================
+   FOOTER - ÓRBITA / PARCHEAPP
+   Rama: feat/footer
+   --------------------------------------------------------------------------
+   TODO el footer está construido con utilidades de Tailwind (v4 por CDN)
+   directamente en index.html. Este archivo solo guarda lo que no se puede
+   expresar con una utilidad: el keyframes del punto pulsante.
+
+   Paleta (tokens de css/global.css):
+     fondo      --surface-base      #0d1320
+     bordes     --border-subtle     #22293d
+     títulos    --text-primary      #dde2f5
+     textos     --text-secondary    #a3acc5
+     enlace     --status-success-radar  #00dbe9  (10.9:1 AAA)
+     barra      --magenta-500       #f42582   (4.80:1 AA)
+   ========================================================================== */
+
+@keyframes footer-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 219, 233, 0.55); /* --status-success-radar */
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(0, 219, 233, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 219, 233, 0);
+  }
+}

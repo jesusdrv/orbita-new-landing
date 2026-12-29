@@ -64,7 +64,92 @@
        SECCIÓN: FOOTER
        Rama: feat/footer | CSS: css/footer.css
        ===================================================================== -->
-  <footer id="footer" class="site-footer"></footer>
+  <footer id="footer" class="site-footer border-t border-[var(--border-subtle)] bg-[var(--surface-base)] pb-6 pt-[clamp(36px,5vw,56px)]">
+
+    <!-- ===================== MARCA + COLUMNAS ===================== -->
+    <div class="mx-auto grid w-[90%] max-w-[1200px] grid-cols-2 gap-[clamp(28px,4vw,56px)] max-[560px]:grid-cols-1 min-[901px]:grid-cols-[1.6fr_1fr_1fr_1fr]">
+
+      <!-- Marca + descripción -->
+      <div class="max-[900px]:col-span-full">
+        <a href="#top" class="group inline-flex items-start gap-1.5" aria-label="Órbita - Inicio">
+          <span class="font-['Outfit'] text-[clamp(22px,2.2vw,28px)] font-extrabold leading-none tracking-[2px] text-[var(--text-primary)]">ÓRBITA</span>
+          <span class="block h-[clamp(14px,1.4vw,18px)] w-[clamp(14px,1.4vw,18px)] shrink-0 transition-transform duration-300 group-hover:rotate-90">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-full w-full" aria-hidden="true">
+              <path d="M12 2.5l2.2 5.6 5.8 1.9-5.8 1.9L12 17.5l-2.2-5.6L4 10l5.8-1.9L12 2.5z" fill="#f42582"/>
+              <circle cx="20" cy="4" r="1.8" fill="#f42582"/>
+            </svg>
+          </span>
+        </a>
+        <p class="mt-4 max-w-[340px] text-sm leading-[1.7] text-[var(--text-secondary)]">
+          Tu guía inteligente para armar el parche perfecto en Santiago de Cali.
+          Conectamos la cultura local, la rumba y la gastronomía en tiempo real con Órbita.
+        </p>
+      </div>
+
+      <!-- Explora -->
+      <nav aria-label="Explora">
+        <h3 class="mb-[18px] text-base font-bold text-[var(--text-primary)]">Explora</h3>
+        <ul class="flex flex-col gap-[13px]">
+          <li>
+            <a href="#quienes-somos" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">¿Quiénes somos?</a>
+          </li>
+          <li>
+            <a href="#que-ofrecemos" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">¿Qué ofrecemos?</a>
+          </li>
+          <li>
+            <a href="#descargas" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">Descargas (Android)</a>
+          </li>
+          <li>
+            <!-- TODO: reemplazar # por la sección o URL del mapa cuando exista -->
+            <a href="#" class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[var(--status-success-radar)] transition duration-200 hover:translate-x-[3px] hover:brightness-110">
+              <span class="h-2 w-2 shrink-0 animate-[footer-pulse_1.8s_infinite] rounded-full bg-[var(--status-success-radar)]"></span>
+              Ver Mapa en Vivo
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Parches en Cali -->
+      <nav aria-label="Parches en Cali">
+        <h3 class="mb-[18px] text-base font-bold text-[var(--text-primary)]">Parches en Cali</h3>
+        <ul class="flex flex-col gap-[13px]">
+          <li>
+            <a href="#" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">Salsa &amp; Cultura Local</a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">Rooftops &amp; Bares</a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">Gastronomía de Autor</a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">Eventos &amp; Conciertos</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Legal y Soporte -->
+      <nav aria-label="Legal y Soporte">
+        <h3 class="mb-[18px] text-base font-bold text-[var(--text-primary)]">Legal y Soporte</h3>
+        <ul class="flex flex-col gap-[13px]">
+          <li>
+            <a href="#" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">Términos y Condiciones</a>
+          </li>
+          <li>
+            <a href="#" class="inline-flex items-center gap-2 text-[14.5px] text-[var(--text-secondary)] transition duration-200 hover:translate-x-[3px] hover:text-[var(--interactive-hover)]">Política de Privacidad</a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <!-- ===================== BARRA INFERIOR ===================== -->
+    <div class="mx-auto mt-[clamp(28px,4vw,44px)] flex w-[90%] max-w-[1200px] flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 max-[560px]:flex-col max-[560px]:items-start">
+      <p class="text-[13px] text-[var(--magenta-500)]">© 2026 ÓRBITA. Todos los derechos reservados.</p>
+      <p class="text-[13px] text-[var(--magenta-500)]">Santiago de Cali · Capital Mundial de la Salsa</p>
+    </div>
+
+  </footer>
 
   <script src="js/main.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
